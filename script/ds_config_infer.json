@@ -1,0 +1,37 @@
+{
+    "train_batch_size": "auto", 
+    "train_micro_batch_size_per_gpu": 1, 
+    "zero_optimization": {
+        "stage": 0, 
+        "overlap_comm": true, 
+        "offload_param": {
+            "device": "none"
+        }, 
+        "offload_optimizer": {
+            "device": "none"
+        }, 
+        "stage3_param_persistence_threshold": 1.000000e+04, 
+        "stage3_max_live_parameters": 3.000000e+07, 
+        "stage3_prefetch_bucket_size": 3.000000e+07, 
+        "reduce_bucket_size": 1.000000e+06, 
+        "memory_efficient_linear": false
+    }, 
+    "bfloat16": {
+        "enabled": true
+    }, 
+    "bf16": {
+        "enabled": true
+    }, 
+    "replace_with_kernel_inject": true,
+    "dtype": "bf16",
+    "enable_cuda_graph": true,
+    "use_triton": true,
+    "triton_autotune": true,
+    "inference": {
+        "dtype": "bfloat16",
+        "replace_with_kernel_injector": true,
+        "enable_cuda_graph": true,
+        "use_triton": true,
+        "triton_autotune": true
+    }
+}

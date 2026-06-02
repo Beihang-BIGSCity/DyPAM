@@ -1,0 +1,29 @@
+#!/bin/bash
+# DyPAM Training Script
+# Usage: bash run_dypam.sh <data_type> <model_name>
+# Example: bash run_dypam.sh math gemma-3-4b-it
+
+export HF_DATASETS_OFFLINE=1
+
+# Base Args
+DATA_TYPE=${1}
+SEQ_LEN=2048
+MODEL_NAME=${2}
+
+# Train Args
+ZERO_STAGE=1
+LEARNING_RATE="160e-5"
+NUM_TRAIN_EPOCHS=3
+TRAIN_BATCH_SIZE=2
+GRAD_ACCU=2
+EVAL_BATCH_SIZE=4
+WEIGHT_DECAY="0."
+WARMUP_RATIO="0.05"
+
+# DyPAM Args
+EMBED_DIM="64"
+LORA_DIM="128"
+GATE_ALPHA="0.3"
+
+
+bash script/run_dypam_base.sh $DATA_TYPE $SEQ_LEN $MODEL_NAME $ZERO_STAGE $TRAIN_BATCH_SIZE $GRAD_ACCU $EVAL_BATCH_SIZE $NUM_TRAIN_EPOCHS $LEARNING_RATE $WEIGHT_DECAY $WARMUP_RATIO $EMBED_DIM $LORA_DIM $GATE_ALPHA

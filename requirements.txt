@@ -1,0 +1,7 @@
+torch>=2.1
+transformers>=4.47
+deepspeed>=0.12
+accelerate
+humanize
+tqdm
+numpy
